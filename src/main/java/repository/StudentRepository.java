@@ -19,14 +19,13 @@ import java.util.Map;
 
 public class StudentRepository {
 
-    private static final String URL = "jdbc:sqlite:alaas.db";
 
     public StudentRepository() {
         createTables();
     }
 
     private void createTables() {
-        try (Connection conn = DriverManager.getConnection(URL);
+        try (Connection conn = DatabaseConnection.getInstance().getConnection();
              Statement st = conn.createStatement()) {
             st.execute("CREATE TABLE IF NOT EXISTS students ("
                     + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -44,7 +43,7 @@ public class StudentRepository {
 
     public boolean existsByName(String name) {
         String sql = "SELECT 1 FROM students WHERE LOWER(name) = LOWER(?)";
-        try (Connection conn = DriverManager.getConnection(URL);
+        try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, name);
             try (ResultSet rs = ps.executeQuery()) {
@@ -58,7 +57,7 @@ public class StudentRepository {
     public void save(Student student) {
         String insertStudent = "INSERT INTO students (name) VALUES (?)";
         String insertScore = "INSERT INTO scores (student_id, skill, score) VALUES (?, ?, ?)";
-        try (Connection conn = DriverManager.getConnection(URL)) {
+        try (Connection conn = DatabaseConnection.getInstance().getConnection()) {
             conn.setAutoCommit(false);
             try (PreparedStatement ps = conn.prepareStatement(insertStudent, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, student.getName());
@@ -92,7 +91,7 @@ public class StudentRepository {
                 + "ORDER BY s.id, sc.id";
         Map<Integer, String> names = new LinkedHashMap<>();
         Map<Integer, Map<String, Integer>> allScores = new LinkedHashMap<>();
-        try (Connection conn = DriverManager.getConnection(URL);
+        try (Connection conn = DatabaseConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
@@ -115,7 +114,7 @@ public class StudentRepository {
     }
 
     public int count() {
-        try (Connection conn = DriverManager.getConnection(URL);
+        try (Connection conn = DatabaseConnection.getInstance().getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM students")) {
             return rs.next() ? rs.getInt(1) : 0;
