@@ -16,9 +16,15 @@ public class AssessmentService {
     };
 
     private final StudentRepository repository;
+    private final RecommendationStrategy strategy;
 
     public AssessmentService(StudentRepository repository) {
+        this(repository, new ScoreRangeRecommendation());
+    }
+
+    public AssessmentService(StudentRepository repository, RecommendationStrategy strategy) {
         this.repository = repository;
+        this.strategy = strategy;
     }
 
     // Returns an error message, or null if the name is valid
@@ -88,11 +94,6 @@ public class AssessmentService {
     public String recommendation(Student student) {
         String skill = weakestSkill(student);
         int score = student.getScores().get(skill);
-        if (score < 50) {
-            return "Needs urgent practice in " + skill + ".";
-        } else if (score < 70) {
-            return "Needs more practice in " + skill + ".";
-        }
-        return "Good level, keep practicing.";
+        return strategy.recommend(skill, score);
     }
 }
