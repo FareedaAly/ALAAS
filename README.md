@@ -13,3 +13,33 @@ Arabic Language Assessment and Analytics System. A small Java terminal program t
 7. When the user types exit, the program stops asking for input.
 8. For each student, the program shows the overall average, the strongest skill, the weakest skill and one recommendation.
 9. The program shows the total number of registered students.
+
+
+## Design Principles (SOLID)
+
+Each class has one job:
+
+- `Student` only holds the data of a student.
+-class has one job:
+
+-only talks to the database.
+-
+Each class has one jonly has the rules and the calculations.
+-as one jonly handles input and output.
+
+Design improvement: at first the recommendation rules were written insidetudentRepository` onl I moved them into a separate
+Each class has one job:
+
+interface with the classLID)
+
+Each class has one job Now new rules can be added by writing a new class, without changing the service. This follows the Open/Closed principle.
+
+## Design Patterns
+
+-abase.
+- `AssessmentService` ## Design Principles has only one instance, and every part of the program asks it for the connection. This keeps the database settings in one place.
+-alks to the database.
+- `A## Design Principlesgivessign Prione simple entry point.OLID)
+
+Edoes not know anything about the database or the calculations.
+-t` only holds the data of a ## Design Principles (SOLlets the program change the recommendation rules without changing the service.
