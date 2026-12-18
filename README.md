@@ -57,9 +57,9 @@ The program has four layers. Each layer only talks to the layer next to it:
 ## Architecture Diagram
 ```mermaid
 flowchart TD
-    A[“Main (Console)”] ==> B[“AssessmentService (Business logic)”]
-    B ==> C[“StudentRepository (Data access)”]
-    C ==> D[(“SQLite database: alaas.db”)]
+    A[Main - Console] ==> B[AssessmentService - Business logic]
+    B ==> C[StudentRepository - Data access]
+    C ==> D[(SQLite database alaas.db)]
 ```
 
 ## Class Diagram
