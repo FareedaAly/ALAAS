@@ -4,7 +4,6 @@
  */
 package ui;
 import model.Student;
-import repository.StudentRepository;
 import service.AssessmentService;
 
 import java.util.LinkedHashMap;
@@ -17,8 +16,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        AssessmentService service = new AssessmentService(new StudentRepository());
-
+AssessmentService service = new AssessmentService();
         while (true) {
             System.out.print("Student name (or exit): ");
             String name = scanner.nextLine().trim();

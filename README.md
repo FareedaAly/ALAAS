@@ -43,3 +43,14 @@ Each class has one job Now new rules can be added by writing a new class, withou
 
 Edoes not know anything about the database or the calculations.
 -t` only holds the data of a ## Design Principles (SOLlets the program change the recommendation rules without changing the service.
+
+## Architecture
+
+The program has four layers. Each layer only talks to the layer next to it:
+
+1. Console (`Main`): asks for input and prints messages and reports.
+2. Service (`AssessmentService`): checks the input, calculates the results and chooses the recommendation.
+3. Repository (`StudentRepository`): saves and reads the data.
+4. SQLite database (`alaas.db`): stores the students and their scores.
+
+`Student` is the data class that moves between the layers.

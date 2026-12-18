@@ -18,6 +18,10 @@ public class AssessmentService {
     private final StudentRepository repository;
     private final RecommendationStrategy strategy;
 
+    public AssessmentService() {
+        this(new StudentRepository());
+    }
+    
     public AssessmentService(StudentRepository repository) {
         this(repository, new ScoreRangeRecommendation());
     }
