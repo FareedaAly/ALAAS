@@ -55,12 +55,15 @@ The program has four layers. Each layer only talks to the layer next to it:
 
 `Student` is the data class that moves between the layers.
 ## Architecture Diagram
+```mermaid
 flowchart TD
-    A["Main (Console)"] —> B["AssessmentService (Business logic)"]
-    B —> C["StudentRepository (Data access)"]
-    C —> D[("SQLite database: alaas.db")]
+    A[“Main (Console)”] ==> B[“AssessmentService (Business logic)”]
+    B ==> C[“StudentRepository (Data access)”]
+    C ==> D[(“SQLite database: alaas.db”)]
+```
 
 ## Class Diagram
+```mermaid
 classDiagram
     class Main {
         +main(String[] args)
@@ -101,18 +104,18 @@ classDiagram
     }
     class ScoreRangeRecommendation
 
-    Main —> AssessmentService
-    AssessmentService —> StudentRepository
-    AssessmentService —> RecommendationStrategy
+    Main ..> AssessmentService
+    AssessmentService ..> StudentRepository
+    AssessmentService ..> RecommendationStrategy
     ScoreRangeRecommendation ..|> RecommendationStrategy
-    StudentRepository —> DatabaseConnection
+    StudentRepository ..> DatabaseConnection
     StudentRepository ..> Student
     AssessmentService ..> Student
-
+```
 ## Architectural Decisions
 
 | Decision | Other options | Reason |
-|—|—|—|
+|-|-|-|
 | Java | Python | I know Java well, and it is the language of the model project |
 | SQLite | A text file, MySQL | The data is saved in one file and there is no server to install |
 | Terminal program | Desktop or web interface | The goal is the design and the architecture, not the interface |
@@ -120,3 +123,4 @@ classDiagram
 | Strategy for the recommendation rules | if and else inside the service | New rules can be added without changing the service |
 | Singleton for the database connection | Creating the connection in every method | The database settings are kept in one place |
 | Duplicate names are rejected | Saving the same name twice | The student count stays correct |
+
