@@ -54,3 +54,69 @@ The program has four layers. Each layer only talks to the layer next to it:
 4. SQLite database (`alaas.db`): stores the students and their scores.
 
 `Student` is the data class that moves between the layers.
+## Architecture Diagram
+flowchart TD
+    A["Main (Console)"] —> B["AssessmentService (Business logic)"]
+    B —> C["StudentRepository (Data access)"]
+    C —> D[("SQLite database: alaas.db")]
+
+## Class Diagram
+classDiagram
+    class Main {
+        +main(String[] args)
+    }
+    class AssessmentService {
+        +checkName(String name)
+        +parseScore(String input)
+        +register(String name, Map scores)
+        +getAllStudents()
+        +getTotalStudents()
+        +average(Student student)
+        +strongestSkill(Student student)
+        +weakestSkill(Student student)
+        +recommendation(Student student)
+    }
+    class StudentRepository {
+        +existsByName(String name)
+        +save(Student student)
+        +findAll()
+        +count()
+    }
+    class DatabaseConnection {
+        -instance
+        +getInstance()
+        +getConnection()
+    }
+    class Student {
+        -id
+        -name
+        -scores
+        +getId()
+        +getName()
+        +getScores()
+    }
+    class RecommendationStrategy {
+        <<interface>>
+        +recommend(String skill, int score)
+    }
+    class ScoreRangeRecommendation
+
+    Main —> AssessmentService
+    AssessmentService —> StudentRepository
+    AssessmentService —> RecommendationStrategy
+    ScoreRangeRecommendation ..|> RecommendationStrategy
+    StudentRepository —> DatabaseConnection
+    StudentRepository ..> Student
+    AssessmentService ..> Student
+
+## Architectural Decisions
+
+| Decision | Other options | Reason |
+|—|—|—|
+| Java | Python | I know Java well, and it is the language of the model project |
+| SQLite | A text file, MySQL | The data is saved in one file and there is no server to install |
+| Terminal program | Desktop or web interface | The goal is the design and the architecture, not the interface |
+| Layers (Console, Service, Repository, Database) | All the code in Main | Each part has one job, and one layer can change without changing the others |
+| Strategy for the recommendation rules | if and else inside the service | New rules can be added without changing the service |
+| Singleton for the database connection | Creating the connection in every method | The database settings are kept in one place |
+| Duplicate names are rejected | Saving the same name twice | The student count stays correct |
