@@ -124,3 +124,26 @@ classDiagram
 | Singleton for the database connection | Creating the connection in every method | The database settings are kept in one place |
 | Duplicate names are rejected | Saving the same name twice | The student count stays correct |
 
+## Interface
+
+The program has two interfaces: a simple window (`MainGui`) and a terminal version (`Main`). Both only talk to `AssessmentService`, so the window was added without changing the service or the repository. This shows the benefit of the layered architecture.
+
+## How to Run
+
+Requirements: JDK 23 or newer, and NetBeans (it includes Maven).
+
+1. Download the project:e benefit of the layered architecture.
+
+## How to Run2. In NetBeans, choose File, then Open Project, and select the(`MainGuifolder.
+3. Wait until Maven finishes downloading the SQLite library.
+4. Window version: right-clickMain`). Both onland choose Run File. Type a student name and six scores, then click Save student. Click Show report to see the results.
+5. Terminal version: right-click window was aand choose Run File. Type a student name and six scores. Type (`MainGto see the reports.
+
+The database filerfaces: a siis created automatically the first time the program runs.
+
+## Future Work
+
+- User roles such as teacher and student.
+- Comparing two assessments over time.
+- Charts for the skills.
+- A web interface.
