@@ -44,36 +44,46 @@ Each class has one job Now new rules can be added by writing a new class, withou
 Edoes not know anything about the database or the calculations.
 -t` only holds the data of a ## Design Principles (SOLlets the program change the recommendation rules without changing the service.
 
-## Architecture
+## Architecture (MVC)
 
-The program has four layers. Each layer only talks to the layer next to it:
+The program follows the Model-View-Controller architecture:
 
-1. Console (`Main`): asks for input and prints messages and reports.
-2. Service (`AssessmentService`): checks the input, calculates the results and chooses the recommendation.
-3. Repository (`StudentRepository`): saves and reads the data.
-4. SQLite database (`alaas.db`): stores the students and their scores.
+- **Model:** `Student`, `AssessmentService` and `StudentRepository`. They hold the data, the rules and the database access.
+- **View:** `ConsoleView` is the only class that prints and reads from the user.
+- **Controller:** `StudentController` controls the flow. It reads from the view, calls the model and sends the results back to the view.
+- `Main` creates the three parts and starts the controller.
 
-`Student` is the data class that moves between the layers.
+
 ## Architecture Diagram
+
 ```mermaid
 flowchart TD
-    A[Main - Console] ==> B[AssessmentService - Business logic]
-    B ==> C[StudentRepository - Data access]
-    C ==> D[(SQLite database alaas.db)]
+    U[User] ==> V[ConsoleView - View]
+    V ==> C[StudentController - Controller]
+    C ==> S[AssessmentService - Model]
+    S ==> R[StudentRepository - Model]
+    R ==> D[(SQLite database alaas.db)]
 ```
 
 ## Class Diagram
+
 ```mermaid
 classDiagram
-    class Main {
-        +main(String[] args)
+    class Main
+    class ConsoleView {
+        +askName()
+        +askScore(String skill)
+        +showMessage(String message)
+        +showReport()
+        +showTotal(int total)
+    }
+    class StudentController {
+        +start()
     }
     class AssessmentService {
         +checkName(String name)
         +parseScore(String input)
         +register(String name, Map scores)
-        +getAllStudents()
-        +getTotalStudents()
         +average(Student student)
         +strongestSkill(Student student)
         +weakestSkill(Student student)
@@ -86,32 +96,28 @@ classDiagram
         +count()
     }
     class DatabaseConnection {
-        -instance
         +getInstance()
         +getConnection()
     }
-    class Student {
-        -id
-        -name
-        -scores
-        +getId()
-        +getName()
-        +getScores()
-    }
+    class Student
     class RecommendationStrategy {
         <<interface>>
         +recommend(String skill, int score)
     }
     class ScoreRangeRecommendation
 
-    Main ..> AssessmentService
+    Main ..> StudentController
+    Main ..> ConsoleView
+    StudentController ..> ConsoleView
+    StudentController ..> AssessmentService
     AssessmentService ..> StudentRepository
     AssessmentService ..> RecommendationStrategy
     ScoreRangeRecommendation ..|> RecommendationStrategy
     StudentRepository ..> DatabaseConnection
     StudentRepository ..> Student
-    AssessmentService ..> Student
 ```
+
+
 ## Architectural Decisions
 
 | Decision | Other options | Reason |
